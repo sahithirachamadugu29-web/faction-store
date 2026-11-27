@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Minimalist matte black leather square-toe Chelsea boots">
+  <defs>
+    <linearGradient id="bgBoots" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f1eb"/>
+      <stop offset="100%" stop-color="#ebe4d9"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c2c2e"/>
+      <stop offset="50%" stop-color="#171718"/>
+      <stop offset="100%" stop-color="#0d0d0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bgBoots)"/>
+  <!-- Travertine Stone Plinth -->
+  <rect x="135" y="725" width="530" height="92" rx="3" fill="#ddd4c6" stroke="#c9bfb0" stroke-width="1.5"/>
+  <rect x="135" y="725" width="530" height="14" fill="#e8e0d4"/>
+  <ellipse cx="400" cy="832" rx="280" ry="18" fill="#121212" opacity="0.12"/>
+  <!-- Rear Boot -->
+  <path d="M335 300 L440 296 L445 550 L548 638 Q565 654 554 676 L325 676 L322 540 Z" fill="#1a1a1c"/>
+  <rect x="366" y="348" width="44" height="165" rx="18" fill="#262629"/>
+  <path d="M322 674 H558 V706 H450 V694 H385 V706 H322 Z" fill="#0b0b0c"/>
+  <!-- Front Boot -->
+  <path d="M235 340 L358 334 L365 568 L484 656 Q504 674 494 700 L226 700 L220 555 Z" fill="url(#leather)"/>
+  <!-- Elastic Gusset -->
+  <path d="M266 392 L322 388 L324 555 Q295 572 266 555 Z" fill="#28282b" stroke="#3c3c40" stroke-width="1.2"/>
+  <!-- Pull Tab -->
+  <path d="M235 340 L232 308 Q246 300 256 310 L256 340 Z" fill="#141416" stroke="#3a3a3e" stroke-width="1.5"/>
+  <!-- Subtle Leather Highlight -->
+  <path d="M358 568 Q415 628 480 668" fill="none" stroke="#47474c" stroke-width="2" opacity="0.55"/>
+  <!-- Chunky Welt Sole -->
+  <path d="M220 698 H498 V725 H380 V713 H308 V725 H220 Z" fill="#09090a"/>
+  <path d="M220 698 H498" stroke="#4a4a4e" stroke-width="1.5"/>
+  <text x="400" y="945" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="4" fill="#888278">FACTION ATELIER // CALFSKIN FOOTWEAR</text>
+</svg>

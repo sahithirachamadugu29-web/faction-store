@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FACTION — Contemporary Apparel &amp; Atelier Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Editorial Announcement Strip -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>FACTION ATELIER // AUTUMN–WINTER EDITION</span>
+      <span class="announcement-sep" aria-hidden="true">•</span>
+      <span>LIVE CATALOG STUDIO &amp; PERSONAL WISHLIST SYNC</span>
+    </div>
+  </div>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#catalogSection" class="brand-logo" id="brandHomeBtn" aria-label="FACTION Home">
+          <span class="brand-wordmark">FACTION</span>
+          <span class="brand-sub">ATELIER</span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <!-- Live Search -->
+        <div class="search-box" role="search">
+          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search coats, wool, black..."
+            aria-label="Search products"
+            autocomplete="off"
+          />
+          <kbd class="search-kbd" id="searchKbd" title="Press / to search">/</kbd>
+          <button type="button" class="search-clear-btn hidden" id="clearSearchBtn" aria-label="Clear search">
+            &times;
+          </button>
+        </div>
+
+        <!-- Product CRUD Studio Trigger -->
+        <button type="button" class="btn btn-outline btn-sm header-studio-btn" id="openCreateProductBtn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Add Product</span>
+        </button>
+
+        <!-- Wishlist Drawer Trigger -->
+        <button type="button" class="icon-action-btn" id="openWishlistBtn" aria-label="Open wishlist">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.4-9.3C1.2 7.8 3.2 4.5 6.8 4.5c2 0 3.7 1 5.2 2.8 1.5-1.8 3.2-2.8 5.2-2.8 3.6 0 5.6 3.3 4.2 6.7-1.9 4.7-9.4 9.3-9.4 9.3Z" />
+          </svg>
+          <span class="action-label">Wishlist</span>
+          <span class="count-pill" id="wishlistCountBadge">0</span>
+        </button>
+
+        <!-- Auth Controls (Rendered dynamically by JS) -->
+        <div class="auth-area" id="authArea"></div>
+      </div>
+    </div>
+
+    <!-- Category Sub-Navigation Bar -->
+    <div class="header-subnav">
+      <nav class="container header-nav" aria-label="Primary categories">
+        <button type="button" class="nav-link is-active" data-nav-category="All">All Pieces</button>
+        <button type="button" class="nav-link" data-nav-category="Outerwear">Outerwear</button>
+        <button type="button" class="nav-link" data-nav-category="Tailoring">Tailoring</button>
+        <button type="button" class="nav-link" data-nav-category="Knitwear">Knitwear</button>
+        <button type="button" class="nav-link" data-nav-category="Trousers">Trousers</button>
+        <button type="button" class="nav-link" data-nav-category="Tops">Tops</button>
+        <button type="button" class="nav-link" data-nav-category="Footwear">Footwear</button>
+        <button type="button" class="nav-link" data-nav-category="Accessories">Accessories</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Hero -->
+    <section class="hero-section" aria-label="Featured Collection">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">COLLECTION 04 // ARCHITECTURAL WARDROBE</div>
+          <h1 class="hero-title">Sculpted Uniforms for Quiet Contrast.</h1>
+          <p class="hero-subtitle">
+            Explore heavy merino knits, double-faced wool outerwear, and precision-cut tailoring.
+            Save pieces to your personal wishlist or curate the catalog directly in Product Studio.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogSection" class="btn btn-primary">Explore Collection</a>
+            <button type="button" class="btn btn-secondary" id="heroStudioBtn">Open Product Studio</button>
+          </div>
+          <div class="hero-metrics" id="heroMetrics">
+            <div class="metric-item">
+              <strong id="metricTotalProducts">0</strong>
+              <span>Curated Pieces</span>
+            </div>
+            <div class="metric-item">
+              <strong id="metricWishlistCount">0</strong>
+              <span>Saved in Wishlist</span>
+            </div>
+            <div class="metric-item">
+              <strong id="metricUserStatus">Guest</strong>
+              <span>Session Status</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img
+              src="assets/hero-editorial.jpg"
+              alt="FACTION Autumn-Winter lookbook model wearing charcoal wool trench coat"
+              id="heroEditorialImg"
+            />
+            <div class="hero-caption">
+              <span>LOOK 01 — DOUBLE-FACED WOOL OVERCOAT</span>
+              <span>AW26 ARCHIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog & Filter Section -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="container">
+        <!-- Top Catalog Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="toolbar-left">
+            <button type="button" class="btn btn-outline btn-sm mobile-filter-btn" id="mobileFilterToggle">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              <span>Filters</span>
+            </button>
+            <div class="results-summary" id="resultsSummary">Showing 0 pieces</div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="quick-toggles" role="group" aria-label="Quick filters">
+              <button type="button" class="chip-toggle" id="toggleInStockBtn" aria-pressed="false">In Stock</button>
+              <button type="button" class="chip-toggle" id="toggleOnSaleBtn" aria-pressed="false">On Sale</button>
+              <button type="button" class="chip-toggle" id="toggleSavedOnlyBtn" aria-pressed="false">Wishlist Only</button>
+              <button type="button" class="chip-toggle studio-mode-chip" id="toggleStudioModeBtn" aria-pressed="false" title="Show quick Edit & Delete actions on every card">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+                <span>Edit Mode</span>
+              </button>
+            </div>
+
+            <div class="sort-control">
+              <label for="sortSelect" class="sr-only">Sort products</label>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="newest">Sort: Newest Added</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A – Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips -->
+        <div class="active-filters-bar hidden" id="activeFiltersBar">
+          <span class="active-filters-label">Active filters:</span>
+          <div class="active-filters-list" id="activeFiltersList"></div>
+          <button type="button" class="text-link-btn" id="clearAllFiltersBtn">Clear all</button>
+        </div>
+
+        <!-- Sidebar + Grid -->
+        <div class="catalog-layout">
+          <aside class="filter-sidebar" id="filterSidebar" aria-label="Product filters">
+            <div class="filter-sidebar-header">
+              <h2>Refine Collection</h2>
+              <button type="button" class="close-drawer-btn mobile-only" id="closeFilterSidebarBtn" aria-label="Close filters">&times;</button>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+              <div class="filter-group-title">Category</div>
+              <div class="filter-list" id="categoryFilterList"></div>
+            </div>
+
+            <!-- Line / Department Filter -->
+            <div class="filter-group">
+              <div class="filter-group-title">Department</div>
+              <div class="pill-group" id="lineFilterList"></div>
+            </div>
+
+            <!-- Size Filter -->
+            <div class="filter-group">
+              <div class="filter-group-title">Size</div>
+              <div class="size-grid-filter" id="sizeFilterList"></div>
+            </div>
+
+            <!-- Max Price Slider -->
+            <div class="filter-group">
+              <div class="filter-group-head">
+                <span class="filter-group-title">Max Price</span>
+                <span class="price-readout" id="priceReadout">Up to $1,200</span>
+              </div>
+              <input
+                type="range"
+                id="priceRangeInput"
+                min="50"
+                max="1200"
+                step="25"
+                value="1200"
+                aria-label="Maximum price filter"
+              />
+              <div class="price-bounds">
+                <span>$50</span>
+                <span>$1,200</span>
+              </div>
+            </div>
+
+            <!-- Color Filter -->
+            <div class="filter-group">
+              <div class="filter-group-title">Color Palette</div>
+              <div class="pill-group" id="colorFilterList"></div>
+            </div>
+
+            <!-- Sidebar Actions -->
+            <div class="filter-sidebar-footer">
+              <button type="button" class="btn btn-outline btn-full" id="resetSidebarFiltersBtn">Reset Filters</button>
+              <button type="button" class="btn btn-secondary btn-full" id="resetDefaultCatalogBtn">Restore Default Catalog</button>
+            </div>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="catalogEmptyState">
+              <div class="empty-icon" aria-hidden="true">◇</div>
+              <h3>No matching pieces found</h3>
+              <p>Try adjusting your search keywords, category, or price threshold — or add a new item to the catalog.</p>
+              <div class="empty-actions">
+                <button type="button" class="btn btn-primary" id="emptyResetBtn">Reset All Filters</button>
+                <button type="button" class="btn btn-outline" id="emptyCreateBtn">+ Add New Product</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-wordmark">FACTION</div>
+        <p class="footer-note">Contemporary apparel &amp; atelier catalog. All accounts, products, and wishlists persist locally in your browser.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="text-link-btn" id="footerAddProductBtn">Product Studio</button>
+        <button type="button" class="text-link-btn" id="footerWishlistBtn">Wishlist</button>
+        <button type="button" class="text-link-btn" id="footerAuthBtn">Account</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay -->
+  <div class="backdrop hidden" id="modalBackdrop"></div>
+
+  <!-- Wishlist Slide-Over Drawer -->
+  <aside class="drawer hidden" id="wishlistDrawer" role="dialog" aria-modal="true" aria-labelledby="wishlistDrawerTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="wishlistDrawerTitle">Saved Wishlist</h2>
+        <p class="drawer-subtitle" id="wishlistOwnerLabel">Guest session</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeWishlistBtn" aria-label="Close wishlist">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="wishlist-summary-row">
+        <span>Estimated Total</span>
+        <strong id="wishlistTotalValue">$0</strong>
+      </div>
+      <div class="drawer-footer-actions">
+        <button type="button" class="btn btn-outline" id="clearWishlistBtn">Clear Wishlist</button>
+        <button type="button" class="btn btn-primary" id="wishlistContinueBtn">Continue Browsing</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Auth Modal (Sign Up / Log In) -->
+  <section class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">FACTION MEMBERSHIP</span>
+          <h2 id="authModalTitle">Create Account</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeAuthModalBtn" aria-label="Close authentication dialog">&times;</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" id="tabSignupBtn" role="tab" aria-selected="true">Sign Up</button>
+        <button type="button" class="auth-tab" id="tabLoginBtn" role="tab" aria-selected="false">Log In</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" class="modal-form" novalidate>
+        <div class="form-error hidden" id="signupError" role="alert"></div>
+
+        <div class="form-field">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" required placeholder="e.g. Maya Lin" autocomplete="name" />
+        </div>
+
+        <div class="form-field">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" required placeholder="maya@example.com" autocomplete="email" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" required minlength="6" placeholder="Min. 6 characters" autocomplete="new-password" />
+          </div>
+          <div class="form-field">
+            <label for="signupConfirm">Confirm Password</label>
+            <input type="password" id="signupConfirm" required minlength="6" placeholder="Repeat password" autocomplete="new-password" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="signupLine">Preferred Department</label>
+          <select id="signupLine">
+            <option value="Unisex">All / Unisex</option>
+            <option value="Women">Women</option>
+            <option value="Men">Men</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Create FACTION Account</button>
+        <p class="form-helper-note">Signing up merges any guest wishlist items directly into your account.</p>
+      </form>
+
+      <!-- Log In Form -->
+      <form id="loginForm" class="modal-form hidden" novalidate>
+        <div class="form-error hidden" id="loginError" role="alert"></div>
+
+        <div class="form-field">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="maya@faction.studio" autocomplete="email" />
+        </div>
+
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password" autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+
+        <div class="demo-account-box">
+          <span>Testing quickly?</span>
+          <button type="button" class="text-link-btn" id="fillDemoAccountBtn">Use Demo Account (maya@faction.studio)</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Account Profile Modal -->
+  <section class="modal hidden" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">MEMBER PROFILE</span>
+          <h2 id="accountModalTitle">Your Account</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeAccountModalBtn" aria-label="Close account modal">&times;</button>
+      </div>
+
+      <div class="account-profile-body" id="accountProfileBody"></div>
+    </div>
+  </section>
+
+  <!-- Product Detail Modal -->
+  <section class="modal hidden" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="icon-close-btn modal-float-close" id="closeDetailModalBtn" aria-label="Close product details">&times;</button>
+      <div class="detail-layout" id="productDetailContent"></div>
+    </div>
+  </section>
+
+  <!-- Product CRUD Studio Modal (Create / Update) -->
+  <section class="modal hidden" id="productFormModal" role="dialog" aria-modal="true" aria-labelledby="productFormTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">PRODUCT STUDIO // CRUD</span>
+          <h2 id="productFormTitle">Add New Product</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeProductFormBtn" aria-label="Close product studio">&times;</button>
+      </div>
+
+      <form id="productCrudForm" class="modal-form" novalidate>
+        <input type="hidden" id="crudProductId" />
+        <div class="form-error hidden" id="crudFormError" role="alert"></div>
+
+        <div class="crud-grid">
+          <div class="crud-fields-col">
+            <div class="form-field">
+              <label for="crudName">Product Title *</label>
+              <input type="text" id="crudName" required placeholder="e.g. Sculpted Wool Trench Coat" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="crudCategory">Category *</label>
+                <select id="crudCategory" required>
+                  <option value="Outerwear">Outerwear</option>
+                  <option value="Tailoring">Tailoring</option>
+                  <option value="Knitwear">Knitwear</option>
+                  <option value="Trousers">Trousers</option>
+                  <option value="Tops">Tops</option>
+                  <option value="Footwear">Footwear</option>
+                  <option value="Accessories">Accessories</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="crudLine">Department *</label>
+                <select id="crudLine" required>
+                  <option value="Unisex">Unisex</option>
+                  <option value="Women">Women</option>
+                  <option value="Men">Men</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-field">
+                <label for="crudPrice">Price (USD) *</label>
+                <input type="number" id="crudPrice" required min="1" step="1" placeholder="320" />
+              </div>
+              <div class="form-field">
+                <label for="crudOriginalPrice">Compare At ($)</label>
+                <input type="number" id="crudOriginalPrice" min="0" step="1" placeholder="Optional" />
+              </div>
+              <div class="form-field">
+                <label for="crudStock">Stock Qty *</label>
+                <input type="number" id="crudStock" required min="0" step="1" value="12" />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-field">
+                <label for="crudColor">Colorway *</label>
+                <input type="text" id="crudColor" required placeholder="e.g. Charcoal" />
+              </div>
+              <div class="form-field">
+                <label for="crudMaterial">Material</label>
+                <input type="text" id="crudMaterial" placeholder="e.g. 100% Virgin Wool" />
+              </div>
+              <div class="form-field">
+                <label for="crudBadge">Badge</label>
+                <select id="crudBadge">
+                  <option value="">None</option>
+                  <option value="NEW">New</option>
+                  <option value="LIMITED">Limited</option>
+                  <option value="SALE">Sale</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Available Sizes *</label>
+              <div class="size-checkbox-row" id="crudSizesGroup">
+                <label class="size-check"><input type="checkbox" value="XS" /><span>XS</span></label>
+                <label class="size-check"><input type="checkbox" value="S" checked /><span>S</span></label>
+                <label class="size-check"><input type="checkbox" value="M" checked /><span>M</span></label>
+                <label class="size-check"><input type="checkbox" value="L" checked /><span>L</span></label>
+                <label class="size-check"><input type="checkbox" value="XL" /><span>XL</span></label>
+                <label class="size-check"><input type="checkbox" value="OS" /><span>OS</span></label>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="crudDescription">Editorial Description *</label>
+              <textarea id="crudDescription" rows="3" required placeholder="Describe silhouette, drape, and construction details..."></textarea>
+            </div>
+          </div>
+
+          <!-- Image Picker & Preview -->
+          <div class="crud-media-col">
+            <div class="form-field">
+              <label>Product Visual Preview</label>
+              <div class="crud-image-preview">
+                <img id="crudPreviewImg" src="assets/coat-trench.jpg" alt="Product visual preview" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="crudImagePreset">Studio Preset Image</label>
+              <select id="crudImagePreset">
+                <option value="assets/coat-trench.jpg">Sand Wool Trench Coat</option>
+                <option value="assets/blazer-tailored.jpg">Slate Tailored Blazer</option>
+                <option value="assets/knit-merino.jpg">Espresso Merino Turtleneck</option>
+                <option value="assets/trousers-pleated.svg">Charcoal Pleated Trousers</option>
+                <option value="assets/shirt-poplin.svg">Ivory Poplin Shirt</option>
+                <option value="assets/boots-chelsea.svg">Obsidian Chelsea Boots</option>
+                <option value="assets/bag-atelier.jpg">Burgundy Atelier Handbag</option>
+                <option value="assets/hero-editorial.jpg">AW26 Editorial Coat</option>
+                <option value="custom">Custom Image URL / Upload</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="crudImageUrl">Custom Image URL</label>
+              <input type="url" id="crudImageUrl" placeholder="https://... or leave preset" />
+            </div>
+
+            <div class="form-field">
+              <label for="crudImageFile" class="btn btn-outline btn-sm btn-full upload-label">
+                Upload Local Image
+              </label>
+              <input type="file" id="crudImageFile" accept="image/*" class="sr-only" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-outline" id="cancelProductFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveProductBtn">Create Product</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Confirmation Modal (Delete / Reset) -->
+  <section class="modal hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-xs">
+      <div class="modal-header">
+        <h2 id="confirmTitle">Confirm Action</h2>
+        <button type="button" class="icon-close-btn" id="closeConfirmBtn" aria-label="Close confirmation">&times;</button>
+      </div>
+      <p class="confirm-message" id="confirmMessage">Are you sure?</p>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn btn-outline" id="cancelConfirmBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="acceptConfirmBtn">Delete</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

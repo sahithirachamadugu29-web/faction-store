@@ -1,0 +1,203 @@
+window.FactionData = {
+  DEMO_USER: {
+    id: "usr_demo_maya",
+    name: "Maya Lin",
+    email: "maya@faction.studio",
+    password: "Faction2026!",
+    preferredLine: "Unisex",
+    createdAt: "2026-09-12T10:00:00.000Z"
+  },
+  DEFAULT_WISHLIST: ["prd_01", "prd_05", "prd_08"],
+  PRESET_IMAGES: [
+    { label: "Sand Wool Trench Coat", value: "assets/coat-trench.jpg" },
+    { label: "Slate Tailored Blazer", value: "assets/blazer-tailored.jpg" },
+    { label: "Espresso Merino Turtleneck", value: "assets/knit-merino.jpg" },
+    { label: "Charcoal Pleated Trousers", value: "assets/trousers-pleated.svg" },
+    { label: "Ivory Poplin Shirt", value: "assets/shirt-poplin.svg" },
+    { label: "Obsidian Chelsea Boots", value: "assets/boots-chelsea.svg" },
+    { label: "Burgundy Atelier Handbag", value: "assets/bag-atelier.jpg" },
+    { label: "AW26 Editorial Coat", value: "assets/hero-editorial.jpg" }
+  ],
+  DEFAULT_PRODUCTS: [
+    {
+      id: "prd_01",
+      sku: "FAC-OUT-001",
+      name: "Double-Breasted Wool Trench",
+      category: "Outerwear",
+      line: "Women",
+      price: 540,
+      originalPrice: 640,
+      stock: 9,
+      color: "Camel",
+      material: "100% Virgin Wool",
+      badge: "SALE",
+      sizes: ["XS", "S", "M", "L"],
+      image: "assets/coat-trench.jpg",
+      description:
+        "Architectural storm-flap trench cut from brushed Italian virgin wool with horn buttons, raglan sleeves, and a fluid belted waist.",
+      createdAt: 1795800001000
+    },
+    {
+      id: "prd_02",
+      sku: "FAC-TAI-002",
+      name: "Slate Double-Breasted Blazer",
+      category: "Tailoring",
+      line: "Unisex",
+      price: 460,
+      originalPrice: null,
+      stock: 14,
+      color: "Slate",
+      material: "96% Wool, 4% Elastane",
+      badge: "NEW",
+      sizes: ["XS", "S", "M", "L", "XL"],
+      image: "assets/blazer-tailored.jpg",
+      description:
+        "Structured box-fit blazer engineered with sharp peaked lapels, internal canvas chest construction, and matte corozo buttons.",
+      createdAt: 1795800002000
+    },
+    {
+      id: "prd_03",
+      sku: "FAC-KNI-003",
+      name: "Ribbed Merino Turtleneck",
+      category: "Knitwear",
+      line: "Unisex",
+      price: 245,
+      originalPrice: null,
+      stock: 18,
+      color: "Espresso",
+      material: "100% Extra-Fine Merino",
+      badge: "NEW",
+      sizes: ["S", "M", "L", "XL"],
+      image: "assets/knit-merino.jpg",
+      description:
+        "Heavyweight 5-gauge fisherman rib knit with dropped shoulders and a lofty fold-over collar designed for effortless winter layering.",
+      createdAt: 1795800003000
+    },
+    {
+      id: "prd_04",
+      sku: "FAC-TRS-004",
+      name: "Wide-Leg Pleated Wool Trouser",
+      category: "Trousers",
+      line: "Men",
+      price: 290,
+      originalPrice: 340,
+      stock: 11,
+      color: "Charcoal",
+      material: "100% Gabardine Wool",
+      badge: "SALE",
+      sizes: ["S", "M", "L", "XL"],
+      image: "assets/trousers-pleated.svg",
+      description:
+        "Full-length tailored trousers featuring deep double front pleats, crisp pressed creases, and an extended tab waistband.",
+      createdAt: 1795800004000
+    },
+    {
+      id: "prd_05",
+      sku: "FAC-ACC-005",
+      name: "Atelier Structured Crossbody",
+      category: "Accessories",
+      line: "Women",
+      price: 410,
+      originalPrice: null,
+      stock: 6,
+      color: "Burgundy",
+      material: "Full-Grain Calfskin",
+      badge: "LIMITED",
+      sizes: ["OS"],
+      image: "assets/bag-atelier.jpg",
+      description:
+        "Geometric saddle silhouette crafted in vegetable-tanned oxblood calfskin with brushed palladium clasp and suede-lined interior.",
+      createdAt: 1795800005000
+    },
+    {
+      id: "prd_06",
+      sku: "FAC-FTW-006",
+      name: "Square-Toe Lug Chelsea Boot",
+      category: "Footwear",
+      line: "Unisex",
+      price: 395,
+      originalPrice: null,
+      stock: 8,
+      color: "Black",
+      material: "Matte Box Calfskin",
+      badge: "NEW",
+      sizes: ["S", "M", "L", "XL"],
+      image: "assets/boots-chelsea.svg",
+      description:
+        "Sculpted square-toe ankle boots built on a Goodyear-welted commando sole with tonal elastic gussets and reinforced heel tabs.",
+      createdAt: 1795800006000
+    },
+    {
+      id: "prd_07",
+      sku: "FAC-TOP-007",
+      name: "Concealed-Placket Poplin Shirt",
+      category: "Tops",
+      line: "Women",
+      price: 175,
+      originalPrice: 215,
+      stock: 22,
+      color: "Ivory",
+      material: "100% Organic Cotton Poplin",
+      badge: "SALE",
+      sizes: ["XS", "S", "M", "L"],
+      image: "assets/shirt-poplin.svg",
+      description:
+        "Crisp high-density cotton poplin shirt with an elongated shirttail hem, concealed button placket, and oversized architectural cuffs.",
+      createdAt: 1795800007000
+    },
+    {
+      id: "prd_08",
+      sku: "FAC-OUT-008",
+      name: "AW26 Belted Archive Overcoat",
+      category: "Outerwear",
+      line: "Unisex",
+      price: 780,
+      originalPrice: null,
+      stock: 4,
+      color: "Charcoal",
+      material: "Double-Faced Wool Cashmere",
+      badge: "LIMITED",
+      sizes: ["S", "M", "L"],
+      image: "assets/hero-editorial.jpg",
+      description:
+        "Our signature runway overcoat cut with generous volume, hand-finished seams, and deep welt pockets for sculptural drape.",
+      createdAt: 1795800008000
+    },
+    {
+      id: "prd_09",
+      sku: "FAC-KNI-009",
+      name: "Brushed Cashmere Crewneck",
+      category: "Knitwear",
+      line: "Men",
+      price: 310,
+      originalPrice: null,
+      stock: 0,
+      color: "Slate",
+      material: "100% Inner Mongolian Cashmere",
+      badge: "",
+      sizes: ["M", "L", "XL"],
+      image: "assets/knit-merino.jpg",
+      description:
+        "Featherlight brushed cashmere pullover with saddle shoulder construction and fine ribbed trims. Restocking soon.",
+      createdAt: 1795800009000
+    },
+    {
+      id: "prd_10",
+      sku: "FAC-TAI-010",
+      name: "Relaxed Studio Suit Jacket",
+      category: "Tailoring",
+      line: "Women",
+      price: 420,
+      originalPrice: 495,
+      stock: 7,
+      color: "Camel",
+      material: "Tropical Weight Virgin Wool",
+      badge: "SALE",
+      sizes: ["XS", "S", "M"],
+      image: "assets/coat-trench.jpg",
+      description:
+        "Unstructured single-breasted tailoring with softened shoulders, satin cupro half-lining, and clean ticket pocket detailing.",
+      createdAt: 1795800010000
+    }
+  ]
+};

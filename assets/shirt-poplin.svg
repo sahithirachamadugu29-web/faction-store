@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Crisp ivory organic cotton poplin oversized shirt">
+  <defs>
+    <linearGradient id="bgShirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f1eb"/>
+      <stop offset="100%" stop-color="#ebe4d9"/>
+    </linearGradient>
+    <linearGradient id="poplin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f7f4ee"/>
+      <stop offset="100%" stop-color="#ebe5da"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bgShirt)"/>
+  <ellipse cx="400" cy="870" rx="220" ry="22" fill="#121212" opacity="0.08"/>
+  <!-- Back Collar Stand -->
+  <path d="M332 145 Q400 132 468 145 L462 184 Q400 198 338 184 Z" fill="#e6dfd4" stroke="#d5ccc0" stroke-width="1.5"/>
+  <!-- Sleeves -->
+  <path d="M236 226 L130 578 L194 600 L264 365 Z" fill="url(#poplin)" stroke="#dcd4c7" stroke-width="1.5"/>
+  <path d="M564 226 L670 578 L606 600 L536 365 Z" fill="url(#poplin)" stroke="#dcd4c7" stroke-width="1.5"/>
+  <!-- Cuffs -->
+  <path d="M130 578 L194 600 L182 642 L118 620 Z" fill="#fcfaf6" stroke="#d5ccc0" stroke-width="1.5"/>
+  <path d="M670 578 L606 600 L618 642 L682 620 Z" fill="#fcfaf6" stroke="#d5ccc0" stroke-width="1.5"/>
+  <!-- Main Shirt Torso -->
+  <path d="M335 170 L236 226 L260 390 L248 815 Q400 848 552 815 L540 390 L564 226 L465 170 Q400 192 335 170 Z" fill="url(#poplin)" stroke="#d8d0c3" stroke-width="1.5"/>
+  <!-- Concealed Front Placket -->
+  <rect x="387" y="185" width="26" height="638" fill="#faf8f4" stroke="#e2dbd0" stroke-width="1.2"/>
+  <!-- Collar Points -->
+  <path d="M335 170 L398 192 L352 248 L314 214 Z" fill="#ffffff" stroke="#d4cbbe" stroke-width="1.5"/>
+  <path d="M465 170 L402 192 L448 248 L486 214 Z" fill="#ffffff" stroke="#d4cbbe" stroke-width="1.5"/>
+  <!-- Architectural Chest Pocket -->
+  <path d="M446 322 H516 V404 Q481 416 446 404 Z" fill="#fcfaf7" stroke="#ddd5c8" stroke-width="1.4"/>
+  <!-- Vertical Drape Lines -->
+  <path d="M292 260 L282 790" stroke="#e4ddd1" stroke-width="1.5"/>
+  <path d="M508 420 L516 790" stroke="#e4ddd1" stroke-width="1.5"/>
+  <text x="400" y="945" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="4" fill="#888278">FACTION ATELIER // POPLIN SHIRTING</text>
+</svg>
